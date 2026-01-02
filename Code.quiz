@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAHE Quiz | Learn with Joy</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --violet: #7b2cbf;
+      --indigo: #5a4fcf;
+      --blue: #4ea8de;
+      --green: #57cc99;
+      --yellow: #f1c453;
+      --orange: #f77f00;
+      --red: #e63946;
+      --soft-bg: linear-gradient(135deg, #fdf0ff, #f0f9ff);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--soft-bg);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg,
+        var(--violet), var(--indigo), var(--blue), var(--green), var(--yellow), var(--orange), var(--red));
+      padding: 1.2rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 0.8rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .hero {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--violet);
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .cta-btn {
+      margin-top: 2rem;
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--violet), var(--pink, #ff5d8f));
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .quiz-section {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .quiz-section h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--indigo);
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .options button {
+      display: block;
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.6rem 0;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .options button:hover {
+      background: var(--blue);
+      color: #fff;
+      transform: scale(1.02);
+    }
+
+    .result {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+      font-weight: 500;
+      color: var(--green);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #fff;
+      margin-top: 4rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    footer span {
+      color: var(--violet);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1> KAHE Quiz</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Blog</a>
+    <a href="#">Contact</a>
+    <a href="#">Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Learn • Play • Shine 🌈</h2>
+  <p>
+    KAHE Quiz is an ethical, inclusive, and joyful learning platform designed to
+    empower learners through creativity, curiosity, and confidence.
+  </p>
+  <button class="cta-btn" onclick="startQuiz()">Start Quiz</button>
+</section>
+
+<section class="quiz-section" id="quizBox" style="display:none;">
+  <h3>Quick JavaScript Quiz</h3>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="result" id="result"></div>
+</section>
+
+<footer>
+  Crafted with professionalism by <span>Jeevii</span> | HTML • CSS • JavaScript
+</footer>
+
+<script>
+  const quizData = [
+    {
+      q: "What does HTML stand for?",
+      options: [
+        "Hyper Text Markup Language",
+        "High Text Machine Language",
+        "Hyperlinks Text Mark Language",
+        "Home Tool Markup Language"
+      ],
+      answer: 0
+    }
+  ];
+
+  let current = 0;
+
+  function startQuiz() {
+    document.getElementById('quizBox').style.display = 'block';
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const q = quizData[current];
+    document.getElementById('question').innerText = q.q;
+    const optionsDiv = document.getElementById('options');
+    optionsDiv.innerHTML = '';
+
+    q.options.forEach((opt, index) => {
+      const btn = document.createElement('button');
+      btn.innerText = opt;
+      btn.onclick = () => checkAnswer(index);
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(index) {
+    const result = document.getElementById('result');
+    if (index === quizData[current].answer) {
+      result.innerText = "Correct! You're doing amazing!";
+    } else {
+      result.innerText = "Oops! Try again, learning is a journey.";
+      result.style.color = "#e63946";
+    }
+  }
+</script>
+</body>
+</html>
